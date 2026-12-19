@@ -19,8 +19,9 @@ jobs:
 
       - name: Preparar Android SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --install "platforms;android-33" "build-tools;33.0.2"
+          SDKM="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" --install "platforms;android-33" "build-tools;33.0.2"
 
       - name: Compilar
         working-directory: TeclaLanzador
